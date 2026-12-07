@@ -23,12 +23,6 @@
 			"io.github.queerbric.pride.impl.platform.fabric.FabricPlatform"
 		]
 	},
-	"mixins": [
-		{
-			"config": "pride.mixins.json",
-			"environment": "client"
-		}
-	],
 	"accessWidener": "pride.accesswidener",
 	"depends": {
 		"minecraft": "~26.4-",
