@@ -41,7 +41,7 @@ public class TestMixin extends Screen {
 			method = "extractRenderState",
 			at = @At("RETURN")
 	)
-	private void onRender(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float tickDelta, CallbackInfo ci) {
+	private void onRender(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		this.flag.extractRenderState(graphics, 0, 0, 128, 64);
 	}
 }

@@ -23,11 +23,17 @@
 			"io.github.queerbric.pride.impl.platform.fabric.FabricPlatform"
 		]
 	},
+	"mixins": [
+		{
+			"config": "pride.mixins.json",
+			"environment": "client"
+		}
+	],
 	"accessWidener": "pride.accesswidener",
 	"depends": {
-		"minecraft": "~26.3-",
-		"fabricloader": ">=0.19.2",
-		"yumi_mc_core": ">=1.1.3+26.1",
+		"minecraft": "~26.4-",
+		"fabricloader": ">=0.20.1",
+		"yumi_mc_core": ">=1.2.1+26.4",
 		"fabric-resource-loader-v1": "*"
 	},
 	"custom": {

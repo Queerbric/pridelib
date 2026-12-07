@@ -7,8 +7,8 @@ import io.github.queerbric.pride.data.PrideData;
 import io.github.queerbric.pride.impl.PrideFlagShapeArrowRenderState;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.render.TextureSetup;
-import net.minecraft.client.renderer.RenderPipelines;
 import org.joml.Matrix3x2f;
 
 public record ArrowPrideFlagShape(
@@ -41,7 +41,7 @@ public record ArrowPrideFlagShape(
 		for (int color : this.colors) {
 			graphics.guiRenderState.addGuiElement(
 					new PrideFlagShapeArrowRenderState(
-							RenderPipelines.GUI, TextureSetup.noTexture(),
+							GuiPipeline.DEFAULT, TextureSetup.noTexture(),
 							new Matrix3x2f(graphics.pose()),
 							x, cy, s, this.advanceRatio,
 							color,

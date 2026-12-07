@@ -1,9 +1,9 @@
 package io.github.queerbric.pride.impl;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
@@ -13,7 +13,7 @@ import org.joml.Vector2fc;
 
 @Environment(EnvType.CLIENT)
 public record PrideFlagShapeCircleRenderState(
-		RenderPipeline pipeline, TextureSetup textureSetup,
+		GuiPipeline pipeline, TextureSetup textureSetup,
 		Matrix3x2f pose,
 		int startX, int startY,
 		int endX, int endY,
@@ -22,7 +22,7 @@ public record PrideFlagShapeCircleRenderState(
 		@Nullable ScreenRectangle scissorArea, @Nullable ScreenRectangle bounds
 ) implements GuiElementRenderState {
 	public PrideFlagShapeCircleRenderState(
-			RenderPipeline pipeline, TextureSetup textureSetup,
+			GuiPipeline pipeline, TextureSetup textureSetup,
 			Matrix3x2f pose,
 			int startX, int startY,
 			int endX, int endY,
