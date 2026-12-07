@@ -1,6 +1,6 @@
 package task
 
-import dev.lambdaurora.mcdev.api.AccessWidenerToTransformer
+import dev.lambdaurora.mcdev.api.ClassTweakerToTransformer
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.tasks.InputFile
 import org.gradle.api.tasks.TaskAction
@@ -47,7 +47,7 @@ abstract class AssembleNeoForgeJarTask @Inject constructor() : Jar() {
 					val accessWidenerPath = mojmapFs.getPath("pride.accesswidener")
 
 					if (Files.exists(accessWidenerPath)) {
-						AccessWidenerToTransformer.convert(
+						ClassTweakerToTransformer.convert(
 							accessWidenerPath,
 							outFs.getPath("META-INF/accesstransformer.cfg")
 						)

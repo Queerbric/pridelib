@@ -20,12 +20,12 @@ java {
 	withSourcesJar()
 }
 
-val neoforge: SourceSet by sourceSets.creating {
+val neoforgeSourceSet = sourceSets.create("neoforge") {
 	this.compileClasspath += sourceSets.main.get().compileClasspath
 	this.runtimeClasspath += sourceSets.main.get().runtimeClasspath
 }
 
-val testmod: SourceSet by sourceSets.creating {
+val testmodSourceSet = sourceSets.create("testmod") {
 	this.compileClasspath += sourceSets.main.get().compileClasspath
 	this.runtimeClasspath += sourceSets.main.get().runtimeClasspath
 }
@@ -37,7 +37,7 @@ loom {
 	runs {
 		register("testmodClient") {
 			client()
-			source(testmod)
+			sourceSet = "testmod"
 		}
 	}
 }
@@ -98,30 +98,30 @@ tasks.getByName("processNeoforgeResources") {
 	}
 }
 
-val convertAWtoAT by tasks.registering(ConvertAccessWidenerToTransformer::class) {
+val convertAWtoATTask = tasks.register("convertAWtoAT", ConvertAccessWidenerToTransformer::class) {
 	this.group = "generation"
 	this.input = project.file("src/main/resources/pride.accesswidener")
 	this.output = project.layout.buildDirectory.get().file("generated/accesstransformer.cfg")
 }
 
 tasks.jar {
-	dependsOn(convertAWtoAT)
+	dependsOn(convertAWtoATTask)
 
 	inputs.property("archivesName", base.archivesName)
 
 	from("LICENSE") {
 		rename { "${it}_${inputs.properties["archivesName"]}" }
 	}
-	from(neoforge.output)
-	from(convertAWtoAT) {
+	from(neoforgeSourceSet.output)
+	from(convertAWtoATTask) {
 		into("META-INF")
 	}
 }
 
 tasks.getByName("sourcesJar", Jar::class) {
-	from(neoforge.java.sourceDirectories)
-	from(neoforge.resources.sourceDirectories)
-	from(convertAWtoAT) {
+	from(neoforgeSourceSet.java.sourceDirectories)
+	from(neoforgeSourceSet.resources.sourceDirectories)
+	from(convertAWtoATTask) {
 		into("META-INF")
 	}
 }
